@@ -421,3 +421,20 @@ a:focus-visible {
 
   .card { page-break-inside: avoid; }
 }
+
+/* Analyst portfolio review draft: preserve original theme */
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 20px; }
+.project-card { padding: 16px; border: 1px solid var(--line); background: rgba(14,21,35,.7); border-radius: var(--radius2); }
+.project-card h3 { margin: 6px 0 10px; font-size: 1.12rem; }
+.project-card p { margin: 8px 0; }
+.project-type { font-size: .84rem; color: var(--accent); font-weight: 650; }
+.project-card .pills li { font-size: .85rem; }
+.contact a { overflow-wrap: anywhere; }
+@media (max-width: 780px) { .project-grid { grid-template-columns: 1fr; } }
+@media print {
+  .project-grid { grid-template-columns: 1fr 1fr; }
+  .project-card, .edu-card, .card, .contact li, .pills li, .callout { background: #fff; color: #111; border: 1px solid #ddd; box-shadow: none; }
+  .project-type, .small, .meta, .headline, .subhead, .bullets li, .contact .subtle { color: #111; }
+  .project-card { break-inside: avoid; }
+  .card { page-break-inside: auto; }
+}
